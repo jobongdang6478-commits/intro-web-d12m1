@@ -236,3 +236,123 @@ if (contactForm && nameInput && emailInput && messageInput) {
     }
   });
 }
+
+// =========================================
+// 7. GitHub API 연동 & 상태 기반 렌더링 (로딩/성공/에러/빈 상태)
+// =========================================
+const GITHUB_USERNAME = 'jobongdang6478-commits';
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12`;
+
+const projectsStatus = document.querySelector('#projects-status');
+const projectsGrid = document.querySelector('#projects-grid');
+
+// 프로젝트 섹션 상태 객체 (상태 -> 렌더링 흐름)
+const projectsState = {
+  status: 'idle', // 'loading' | 'success' | 'empty' | 'error'
+  repos: [],
+};
+
+// 상태 변경 헬퍼: 상태를 바꾸면 자동으로 화면을 다시 그림
+const setProjectsState = (nextState) => {
+  Object.assign(projectsState, nextState);
+  renderProjects();
+};
+
+// 프로젝트 카드 HTML 생성 (구조분해 할당 + 템플릿 리터럴)
+const createProjectCardHTML = (repo) => {
+  const { name, description, language, stargazers_count: stars, html_url: url } = repo;
+
+  return `
+    <article class="project-card">
+      <div>
+        <h3>${name}</h3>
+        <p>${description || '설명이 등록되지 않은 저장소입니다.'}</p>
+      </div>
+      <div class="project-meta">
+        <span class="project-lang">${language || 'Etc'}</span>
+        <span>★ ${stars}</span>
+        <a href="${url}" class="project-link" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      </div>
+    </article>
+  `;
+};
+
+// 현재 상태에 따라 Projects 섹션 UI 렌더링
+const renderProjects = () => {
+  if (!projectsStatus || !projectsGrid) return;
+
+  const { status, repos } = projectsState;
+
+  if (status === 'loading') {
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>프로젝트를 불러오는 중입니다...</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (status === 'error') {
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <p>프로젝트를 불러올 수 없습니다.</p>
+        <button type="button" id="retry-projects-btn" class="btn btn-secondary">다시 시도</button>
+      </div>
+    `;
+
+    const retryBtn = document.querySelector('#retry-projects-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', fetchGitHubRepos);
+    }
+    return;
+  }
+
+  if (status === 'empty') {
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <p>표시할 프로젝트가 없습니다.</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (status === 'success') {
+    projectsStatus.innerHTML = '';
+    projectsGrid.innerHTML = repos.map(createProjectCardHTML).join('');
+  }
+};
+
+// GitHub API 비동기 호출 (fetch + async/await + try/catch)
+const fetchGitHubRepos = async () => {
+  setProjectsState({ status: 'loading' });
+
+  try {
+    const response = await fetch(GITHUB_API_URL);
+
+    if (!response.ok) {
+      throw new Error(`GitHub API 요청 실패 (HTTP ${response.status})`);
+    }
+
+    const data = await response.json();
+
+    // 포크(fork) 저장소를 제외한 본인 프로젝트만 필터링
+    const ownRepos = data.filter(({ fork }) => !fork);
+
+    if (ownRepos.length === 0) {
+      setProjectsState({ status: 'empty', repos: [] });
+      return;
+    }
+
+    setProjectsState({ status: 'success', repos: ownRepos });
+  } catch (error) {
+    console.error('GitHub 저장소 로드 에러:', error);
+    setProjectsState({ status: 'error', repos: [] });
+  }
+};
+
+// 페이지 로드 시 자동 실행
+fetchGitHubRepos();
