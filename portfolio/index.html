@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>조이삭 | 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 상단 헤더 & 네비게이션 -->
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="메인 네비게이션">
+      <a href="#hero" class="nav-logo">ISSAC.DEV</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="다크 모드 전환">
+          🌙
+        </button>
+        <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="메뉴 열기" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero 섹션 -->
+    <section id="hero" class="hero section">
+      <div class="container hero-content">
+        <p class="hero-greeting">안녕하세요, 개발을 공부하는</p>
+        <h1 class="hero-title">조이삭입니다.</h1>
+        <p class="hero-subtitle">웹의 기본기인 HTML, CSS, JavaScript로 단단한 사용자 경험을 만들어가고 있습니다.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-secondary">문의하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About 섹션 -->
+    <section id="about" class="about section fade-in">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <div class="about-grid">
+          <div class="about-image-wrap">
+            <img src="images/profile.jpg" alt="조이삭 프로필 사진" class="about-image" />
+          </div>
+          <div class="about-text">
+            <p>
+              문제를 구조화하고 코드로 해결하는 과정에 흥미를 느끼는 예비 개발자입니다.
+              프레임워크에 의존하기 전에 브라우저의 동작 원리와 기본기를 정확히 이해하고자 이 포트폴리오를 순수 HTML, CSS, JavaScript로 제작했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section id="skills" class="skills section fade-in">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <ul class="skills-list">
+          <li class="skill-item">HTML5 (Semantic Markup)</li>
+          <li class="skill-item">CSS3 (Flexbox, Grid, Responsive)</li>
+          <li class="skill-item">JavaScript (ES6+, DOM, Fetch API)</li>
+          <li class="skill-item">Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects 섹션 (GitHub API 연동 영역) -->
+    <section id="projects" class="projects section fade-in">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div id="projects-status" class="projects-status" aria-live="polite">
+          <!-- 로딩 / 에러 / 빈 상태 메시지가 여기에 표시됩니다 -->
+        </div>
+        <div id="projects-grid" class="projects-grid">
+          <!-- GitHub API로 불러온 프로젝트 카드가 여기에 렌더링됩니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="contact section fade-in">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required />
+            <small class="error-message" id="name-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            <small class="error-message" id="email-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요" required></textarea>
+            <small class="error-message" id="message-error"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">메시지 보내기</button>
+          <p id="form-success" class="success-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="copyright">&copy; 2026 조이삭. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://github.com/jobongdang6478-commits" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 이동 버튼 -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 이동">
+    ↑
+  </button>
+</body>
+</html>
