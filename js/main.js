@@ -258,10 +258,28 @@ const setProjectsState = (nextState) => {
   renderProjects();
 };
 
+// 특정 저장소의 사용 기술(언어)을 여러 개 표시하고 싶을 때 지정
+const getProjectLanguages = (name, primaryLanguage) => {
+  if (name.toLowerCase().includes('intro-web')) {
+    return ['HTML', 'CSS', 'JavaScript'];
+  }
+  return [primaryLanguage || 'Etc'];
+};
+
 // 프로젝트 카드 HTML 생성 (구조분해 할당 + 템플릿 리터럴)
 const createProjectCardHTML = (repo) => {
-  const { name, description, language, stargazers_count: stars, html_url: url } = repo;
-
+  const { name, description, language, html_url: url } = repo;
+  const languages = getProjectLanguages(name, language);
+  const isMultiLang = languages.length >= 3;
+const langBadgesHTML = languages
+    .map((lang, index) => {
+      const badge = `<span class="project-lang">${lang}</span>`;
+      // 도구가 3개 이상일 때 2번째 배지(CSS) 뒤에 줄바꿈 삽입
+      return isMultiLang && index === 1
+        ? `${badge}<span class="project-langs-break" aria-hidden="true"></span>`
+        : badge;
+    })
+    .join('');
   return `
     <article class="project-card">
       <div>
@@ -269,8 +287,7 @@ const createProjectCardHTML = (repo) => {
         <p>${description || '설명이 등록되지 않은 저장소입니다.'}</p>
       </div>
       <div class="project-meta">
-        <span class="project-lang">${language || 'Etc'}</span>
-        <span>★ ${stars}</span>
+        <div class="project-langs ${isMultiLang ? 'multi-langs' : ''}">${langBadgesHTML}</div>
         <a href="${url}" class="project-link" target="_blank" rel="noopener noreferrer">GitHub →</a>
       </div>
     </article>

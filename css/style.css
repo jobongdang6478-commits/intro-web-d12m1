@@ -476,6 +476,7 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--space-md);
+  align-items: start;
 }
 
 /* 미션 필수 조건(box-shadow) 충족 + 호버 시 입체감 강조 */
@@ -736,3 +737,33 @@ a {
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+.project-meta {
+  gap: 1rem;
+}
+
+.project-link {
+  white-space: nowrap;
+}
+
+.project-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* 도구가 3개 이상일 때: Flexbox로 간격을 일정하게 붙임 */
+.project-langs.multi-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* 강제 줄바꿈용 투명 요소 */
+.project-langs-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+
