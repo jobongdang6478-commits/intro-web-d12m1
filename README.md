@@ -4,7 +4,7 @@
 "사용자 이벤트 → 상태 변경 → DOM 업데이트"로 이어지는 웹의 기본 동작 원리와 GitHub API 비동기 통신 및 상태별 UI 처리를 직접 구현했습니다.
 
 ## 배포 URL
-- **Live Demo:** https://jobongdang6478-commits.github.io/[저장소이름]/
+- **Live Demo:** https://jobongdang6478-commits.github.io/intro-web-d12m1/
 
 ---
 
