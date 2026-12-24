@@ -61,12 +61,13 @@
         <h2 class="section-title">About</h2>
         <div class="about-grid">
           <div class="about-image-wrap">
+            <!-- 실제 파일명이 profile.JPG라면 확장자 대소문자를 맞춰주세요 -->
             <img src="./images/profile.jpg" alt="조이삭 프로필 사진" class="about-image" />
           </div>
           <div class="about-text">
             <p>
               한번 사는 삶, 나의 경험과 상상을 세상 밖으로 꺼내 사람들과 나누고 세상을 이롭게 하고 싶습니다. 나의 상상을 밖으로 꺼내는 여러 갈래 중에서
-코디세이의 개발자 과정에서의 배움이 그 중 하나가 되었으면 좋겠습니다. 
+              코디세이의 개발자 과정에서의 배움이 그 중 하나가 되었으면 좋겠습니다.
             </p>
             <ul class="about-keywords">
               <li class="keyword-card">기본기 중심</li>
@@ -103,10 +104,11 @@
       </div>
     </section>
 
-    <!-- Projects 섹션 (GitHub API 연동 영역) -->
+    <!-- Projects 섹션 (GitHub API 연동 + 언어별 필터링) -->
     <section id="projects" class="projects section fade-in">
       <div class="container">
         <h2 class="section-title">Projects</h2>
+        <div id="projects-filter" class="projects-filter" role="group" aria-label="프로젝트 언어 필터"></div>
         <div id="projects-status" class="projects-status" aria-live="polite">
           <!-- 로딩 / 에러 / 빈 상태 메시지가 여기에 표시됩니다 -->
         </div>
